@@ -1,0 +1,182 @@
+Campus 1
+
+interface fa0/0
+ip address 172.155.50.254 255.255.0.0
+no shut
+do write
+exit
+
+interface se2/0
+ip address 172.165.60.1 255.255.0.0
+no shut
+do write
+exit
+
+interface se3/0
+ip address 172.164.70.1 255.255.0.0
+clock rate 64000
+no shut
+do write
+exit
+
+Campus 2
+
+interface fa0/0
+ip address 165.168.30.254 255.255.0.0
+no shut
+do write
+exit
+
+interface se2/0
+ip address 172.162.90.1 255.255.0.0
+no shut
+do write
+exit
+
+interface se3/0
+ip address 172.163.80.1 255.255.0.0
+no shut
+do write
+exit
+
+Campus 3
+
+interface fa0/0
+ip address 122.168.20.254 255.0.0.0
+no shut
+do write
+exit
+
+interface se2/0
+ip address 172.163.80.2 255.255.0.0
+clock rate 64000
+no shut
+do write
+exit
+
+interface se3/0
+ip address 172.161.100.2 255.255.0.0
+no shut
+do write
+exit
+
+
+Campus 4
+
+interface fa0/0
+ip address 95.100.40.254 255.0.0.0
+no shut
+do write
+exit
+
+interface se2/0
+ip address 172.164.70.2 255.255.0.0
+no shut
+do write
+exit
+
+interface se3/0
+ip address 172.161.100.1 255.255.0.0
+clock rate 64000
+no shut
+do write
+exit
+
+Campus 5
+
+interface fa0/0
+ip address 10.168.10.254 255.0.0.0
+no shut
+do write
+exit
+
+interface se2/0
+ip address 172.165.60.2 255.255.0.0
+clock rate 64000
+no shut
+do write
+exit
+
+interface se3/0
+ip address 172.162.90.2 255.255.0.0
+clock rate 64000
+no shut
+do write
+exit
+
+
+Campus 1
+
+router ospf 1
+network 172.155.50.0  0.0.255.255 area 1
+network 172.165.60.0  0.0.255.255 area 1
+network 172.164.70.0  0.0.255.255 area 1
+exit
+
+Campus 2
+
+router ospf 5
+network 165.168.30.0  0.0.255.255 area 1
+network 172.163.80.0  0.0.255.255 area 1
+network 172.162.90.0  0.0.255.255 area 1
+exit
+
+Campus 3
+
+router ospf 2
+network 122.168.20.0  0.255.255.255 area 1
+network 172.163.80.0  0.0.255.255 area 1
+network 172.161.100.0  0.0.255.255 area 1
+exit
+
+Campus 4
+
+router ospf 4
+network 95.100.40.0  0.255.255.255 area 1
+network 172.161.100.0  0.0.255.255 area 1
+network 172.164.70.0  0.0.255.255 area 1
+exit
+
+Campus 5
+
+router ospf 3
+network 10.168.10.0  0.255.255.255 area 1
+network 172.165.60.0  0.0.255.255 area 1
+network 172.162.90.0  0.0.255.255 area 1
+exit
+
+Campus 1
+ip dhcp pool pool1
+network 172.155.50.0 255.255.0.0
+default-router 172.155.50.254
+dns-server 10.168.10.150
+
+Campus 2
+ip dhcp pool pool2
+network 165.168.30.0 255.255.0.0
+default-router 165.168.30.254
+dns-server 10.168.10.150
+
+Campus 3
+
+ip dhcp pool pool0
+network 122.168.20.0 255.0.0.0
+default-router 122.168.20.254
+dns-server 10.168.10.150
+
+Campus 4
+ip dhcp pool pool3
+network 95.100.40.0 255.0.0.0
+default-router 95.100.40.254
+dns-server 10.168.10.150
+
+Campus 5
+ip dhcp pool serverPool
+network 10.168.10.0 255.0.0.0
+default-router 10.168.10.254
+dns-server 10.168.10.150
+
+
+
+interface fa0/0
+ip helper-address 10.168.10.100
